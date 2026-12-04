@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Shock FC | Intramural soccer</title>
+<meta name="description" content="Shell Shock FC: schedule, roster and sign-up for our intramural soccer team.">
+<style>
+  :root {
+    --grass: #17603a;
+    --grass-deep: #0f4429;
+    --chalk: #ffffff;
+    --kit: #ffc629;
+    --ink: #10231a;
+    --line: #d9e2dc;
+    --loss: #b3261e;
+    --display: Impact, Haettenschweiler, "HelveticaNeue-CondensedBlack", "HelveticaNeue-CondensedBold", "Arial Narrow", sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--chalk); line-height: 1.5; }
+  .wrap { max-width: 44rem; margin-inline: auto; padding-inline: 1.25rem; }
+  h1, h2 { font-family: var(--display); font-weight: 800; font-synthesis: none; letter-spacing: 0.01em; line-height: 1; margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--kit); outline-offset: 3px; }
+
+  /* Hero: a pitch seen from above, with the centre circle behind the team name */
+  .pitch { position: relative; overflow: hidden; background: var(--grass); color: var(--chalk); }
+  .pitch::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: rgba(255,255,255,.35); }
+  .pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22rem; height: 22rem; margin: -11rem 0 0 -11rem; border: 3px solid rgba(255,255,255,.35); border-radius: 50%; }
+  .pitch .wrap { position: relative; z-index: 1; padding-block: 3rem 2.5rem; }
+  h1 { font-size: clamp(3.5rem, 17vw, 7.5rem); text-transform: uppercase; }
+  h1 span { display: block; color: var(--kit); }
+  .tagline { margin: 1rem 0 2rem; font-size: 1.125rem; max-width: 26rem; }
+  .next { background: var(--chalk); color: var(--ink); border-radius: 0.5rem; padding: 1rem 1.25rem; max-width: 26rem; }
+  .next p { margin: 0; }
+  .next .when { font-family: var(--display); font-weight: 800; font-synthesis: none; font-size: 1.75rem; line-height: 1.1; }
+  .jump { display: inline-block; margin-top: 1.5rem; background: var(--kit); color: var(--ink); font-weight: 700; text-decoration: none; padding: 0.8rem 1.4rem; border-radius: 999px; }
+
+  main > section { padding-block: 3rem 1rem; }
+  h2 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 1.25rem; }
+
+  /* Schedule */
+  .fixtures { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .fixtures li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.25rem 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .fixtures .date { font-weight: 700; }
+  .fixtures .meta { grid-column: 2; font-size: 0.9rem; color: #4a5b52; }
+  .fixtures .result { grid-row: 1 / span 2; grid-column: 3; font-family: var(--display); font-weight: 800; font-synthesis: none; font-size: 1.5rem; }
+  .result.win { color: var(--grass); }
+  .result.loss { color: var(--loss); }
+  .result.soon { font-family: var(--body); font-weight: 400; font-size: 0.9rem; color: #4a5b52; }
+
+  /* Roster: shirt numbers do the talking */
+  .roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; }
+  .roster li { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; background: #f1f6f3; border-radius: 0.5rem; }
+  .roster .no { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: var(--kit); border-radius: 50%; font-family: var(--display); font-weight: 800; font-synthesis: none; font-size: 1.4rem; }
+  .roster .name { font-weight: 700; line-height: 1.2; }
+  .roster .pos { display: block; font-weight: 400; font-size: 0.85rem; color: #4a5b52; }
+
+  /* Sign-up */
+  main > .signup { background: var(--grass-deep); color: var(--chalk); margin-top: 3rem; padding-block: 3rem; }
+  .signup p { max-width: 30rem; }
+  form { display: grid; gap: 1rem; max-width: 26rem; margin-top: 1.5rem; }
+  label { display: grid; gap: 0.35rem; font-weight: 700; }
+  input, select { font: inherit; padding: 0.75rem 0.85rem; border: 2px solid transparent; border-radius: 0.5rem; background: var(--chalk); color: var(--ink); width: 100%; }
+  button { font: inherit; font-weight: 700; padding: 0.9rem 1.4rem; border: 0; border-radius: 999px; background: var(--kit); color: var(--ink); cursor: pointer; justify-self: start; }
+  .note { font-size: 0.85rem; opacity: 0.85; margin: 0; }
+  .done { background: var(--chalk); color: var(--ink); border-radius: 0.5rem; padding: 1.25rem; max-width: 26rem; margin-top: 1.5rem; }
+  .done strong { font-family: var(--display); font-weight: 800; font-synthesis: none; font-size: 1.75rem; display: block; line-height: 1.1; margin-bottom: 0.35rem; }
+
+  footer { padding-block: 1.5rem 2.5rem; font-size: 0.85rem; color: #4a5b52; }
+
+  @media (max-width: 26rem) {
+    .fixtures li { grid-template-columns: 4.5rem 1fr auto; }
+    h2 { font-size: 2.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="pitch">
+  <div class="wrap">
+    <h1>Shell Shock <span>FC</span></h1>
+    <p class="tagline">Co-rec intramural soccer. Sunday nights, six a side, zero scouts watching.</p>
+    <div class="next">
+      <p>Next match</p>
+      <p class="when">Sunday, Feb 21 at 7:00 PM</p>
+      <p>vs Pitch, Please on Field 2</p>
+    </div>
+    <a class="jump" href="#join">Join the team</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">Schedule</h2>
+    <ul class="fixtures">
+      <li>
+        <span class="date">Feb 7</span>
+        <span class="opp">vs Net Six and Chill</span>
+        <span class="result win" aria-label="Won 4 to 2">W 4-2</span>
+        <span class="meta">6:00 PM, Field 1</span>
+      </li>
+      <li>
+        <span class="date">Feb 14</span>
+        <span class="opp">vs Ctrl Alt Defeat</span>
+        <span class="result loss" aria-label="Lost 1 to 3">L 1-3</span>
+        <span class="meta">8:00 PM, Field 2</span>
+      </li>
+      <li>
+        <span class="date">Feb 21</span>
+        <span class="opp">vs Pitch, Please</span>
+        <span class="result soon">Up next</span>
+        <span class="meta">7:00 PM, Field 2</span>
+      </li>
+      <li>
+        <span class="date">Feb 28</span>
+        <span class="opp">vs Offside Chats</span>
+        <span class="result soon">7:00 PM</span>
+        <span class="meta">Field 1</span>
+      </li>
+      <li>
+        <span class="date">Mar 7</span>
+        <span class="opp">Playoffs begin</span>
+        <span class="result soon">Time to come</span>
+        <span class="meta">Bracket posted the week before</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="roster-title">
+    <h2 id="roster-title">Roster</h2>
+    <ul class="roster">
+      <li><span class="no">1</span><span class="name">Maya R.<span class="pos">Goalkeeper</span></span></li>
+      <li><span class="no">4</span><span class="name">Dev P.<span class="pos">Defender</span></span></li>
+      <li><span class="no">5</span><span class="name">Jordan K.<span class="pos">Defender</span></span></li>
+      <li><span class="no">8</span><span class="name">Sofia L.<span class="pos">Midfield</span></span></li>
+      <li><span class="no">10</span><span class="name">Tunde A.<span class="pos">Midfield, captain</span></span></li>
+      <li><span class="no">11</span><span class="name">Chris W.<span class="pos">Winger</span></span></li>
+      <li><span class="no">9</span><span class="name">Priya S.<span class="pos">Striker</span></span></li>
+      <li><span class="no">14</span><span class="name">Eli M.<span class="pos">Wherever needed</span></span></li>
+    </ul>
+  </section>
+
+  <section class="signup" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <h2 id="join-title">Join the team</h2>
+      <p>We have room for two more players. No tryouts. Bring shin guards and a water bottle.</p>
+
+      <form id="join-form" novalidate>
+        <label>Your name
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>Where do you like to play?
+          <select name="position">
+            <option>Anywhere</option>
+            <option>Goalkeeper</option>
+            <option>Defender</option>
+            <option>Midfield</option>
+            <option>Up front</option>
+          </select>
+        </label>
+        <button type="submit">Join the team</button>
+        <p class="note" id="form-note" role="status">This is a demo site. The form does not send your info anywhere.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Shell Shock FC is a made-up team. This page was built with Claude from a single prompt at the Claude Builder Club's Vibecode and Build Night.
+</footer>
+
+<script>
+  // The form never leaves the browser: it checks the fields and shows a confirmation.
+  var form = document.getElementById('join-form');
+  var note = document.getElementById('form-note');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = form.elements.name.value.trim();
+    var email = form.elements.email.value.trim();
+    if (!name) { note.textContent = 'Add your name so we know who is coming.'; form.elements.name.focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { note.textContent = 'That email does not look right. Check it and try again.'; form.elements.email.focus(); return; }
+    var done = document.createElement('div');
+    done.className = 'done';
+    done.setAttribute('role', 'status');
+    var first = name.split(' ')[0];
+    var strong = document.createElement('strong');
+    strong.textContent = 'You are on the list, ' + first + '.';
+    var rest = document.createElement('span');
+    rest.textContent = 'See you Sunday. This is a demo site, so nothing was actually sent.';
+    done.appendChild(strong);
+    done.appendChild(rest);
+    form.replaceWith(done);
+  });
+</script>
+</body>
+</html>
